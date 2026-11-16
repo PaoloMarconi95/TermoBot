@@ -115,7 +115,7 @@ async def send(mac: str, action: str, password: str | None,
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Controlla un SwitchBot Bot via BLE")
-    parser.add_argument("--mac", help="Indirizzo BLE del Bot (es. EC:6F:03:86:7C:61)", default="EC:6F:03:86:7C:61")
+    parser.add_argument("--mac", default="EC:6F:03:86:7C:61")
     parser.add_argument("--action", choices=COMMANDS.keys(), default="press")
     parser.add_argument("--password", help="Password impostata nell'app SwitchBot (se presente)")
     parser.add_argument("--retries", type=int, default=3)

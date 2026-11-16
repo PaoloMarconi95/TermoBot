@@ -1,0 +1,7 @@
+sudo apt update && sudo apt install -y bluetooth bluez python3-venv
+sudo systemctl enable --now bluetooth
+sudo usermod -aG bluetooth $USER   # poi fai logout/login
+
+python3 -m venv ~/switchbot-env
+source ~/switchbot-env/bin/activate
+pip install bleak

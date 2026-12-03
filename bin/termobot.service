@@ -1,0 +1,15 @@
+[Unit]
+Description=TermoBot (interfaccia web SwitchBot)
+After=network-online.target bluetooth.target
+Wants=network-online.target bluetooth.target
+
+[Service]
+User=paolo.marconi
+SupplementaryGroups=bluetooth
+WorkingDirectory=/home/paolo.marconi/TermoBot
+ExecStart=/bin/bash /home/paolo.marconi/TermoBot/bin/start.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0d14">
+  <title>TermoBot</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{{ 'is-on' if state.acceso else 'is-off' }}" data-updated-at="{{ state.updated_at or '' }}">
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="card">
+    <header class="card-head">
+      <span class="brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c3.9 0 7-2.8 7-6.9 0-3.2-2-5.6-3.7-7.4-.4 1.8-1.4 3-2.6 3.4.1-3.1-1-6.3-3.6-8.6C9 5.9 5 8.6 5 13.9 5 18.6 8.1 22 12 22Z"/></svg>
+        TermoBot
+      </span>
+      <button id="logout" class="icon-btn" type="button" title="Esci" aria-label="Esci">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="m10 17-5-5 5-5"/><path d="M5 12h11"/></svg>
+      </button>
+    </header>
+
+    <button id="power" class="power" type="button" aria-label="Premi per accendere">
+      <span class="power-ring" aria-hidden="true"></span>
+      <svg class="power-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+    </button>
+
+    <p class="status-label">Stato</p>
+    <h1 id="status" class="status" aria-live="polite">{{ 'acceso' if state.acceso else 'spento' }}</h1>
+    <p id="meta" class="meta"></p>
+
+    <button id="reset" class="reset-btn" type="button" title="Imposta la scritta su “spento” senza premere il bot">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      segna spento
+    </button>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/home.js') }}"></script>
+</body>
+</html>

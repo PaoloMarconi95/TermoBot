@@ -1,7 +1,22 @@
-sudo apt update && sudo apt install -y bluetooth bluez python3-venv
+# --- Sistema (una volta sola) ---
+sudo apt update && sudo apt install -y bluetooth bluez
 sudo systemctl enable --now bluetooth
 sudo usermod -aG bluetooth $USER   # poi fai logout/login
 
-python3 -m venv ~/switchbot-env
-source ~/switchbot-env/bin/activate
-pip install bleak
+# --- Ambiente conda ---
+source ~/miniforge3/etc/profile.d/conda.sh
+conda create -n termobotEnv python=3.12 -y
+conda activate termobotEnv
+pip install -r ~/TermoBot/requirements.txt
+
+# --- Configurazione ---
+cd ~/TermoBot
+cp .env.example .env
+python -c "import secrets; print(secrets.token_hex(32))"   # incolla in TERMOBOT_SECRET_KEY
+nano .env
+
+# --- Servizio systemd ---
+sudo cp ~/TermoBot/bin/termobot.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now termobot
+journalctl -u termobot -f
